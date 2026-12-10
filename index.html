@@ -231,7 +231,7 @@
 <h3 id="wc-address"></h3>
 <div class="wc-grid">
 <div>
-<figure id="wc-roof" hidden><div class="wc-photo"><img id="wc-air" alt="Luchtfoto van de omgeving van het gekozen adres" referrerpolicy="no-referrer"><span class="wc-marker" aria-hidden="true"></span></div><figcaption>Luchtfoto: PDOK, ca. 40 × 40 meter. De cirkel markeert het adrespunt, niet de schoorsteen. Opname kan verouderd zijn.</figcaption></figure>
+<figure id="wc-roof" hidden><div class="wc-photo"><img id="wc-air" alt="Luchtfoto van de omgeving van het gekozen adres" referrerpolicy="no-referrer"><span class="wc-marker" aria-hidden="true"></span></div><figcaption>Luchtfoto: Samenwerkingsverband Beeldmateriaal via PDOK, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="text-decoration:underline">CC BY 4.0</a>, ca. 40 × 40 meter. De cirkel markeert het adrespunt, niet de schoorsteen. Opname kan verouderd zijn.</figcaption></figure>
 <figure id="wc-street" hidden style="margin-top:12px"><img id="wc-street-img" alt="Street View van de omgeving van het adres" style="width:100%;border-radius:10px" referrerpolicy="strict-origin-when-cross-origin"><figcaption>Google Street View. De voorgevel is niet altijd zichtbaar.</figcaption></figure>
 <p id="wc-photo-status" class="wc-small" role="status"></p>
 </div>
@@ -247,7 +247,8 @@
 "use strict";
 const GOOGLE_API_KEY = ""; // Optioneel; beperk de sleutel tot uw domein en Street View Static API.
 const LOCATION = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free";
-const BAG = "https://service.pdok.nl/lv/bag/wfs/v2_0";
+const BAG = "https://service.pdok.nl/kadaster/bag/wfs/v2_0"; // Actuele officiële PDOK URL
+const BAG_LEGACY = "https://service.pdok.nl/lv/bag/wfs/v2_0";
 const WMS = "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0";
 const el = id => document.getElementById("wc-" + id);
 const norm = v => String(v ?? "").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -284,7 +285,8 @@ function eq(k,v){return "<PropertyIsEqualTo><ValueReference>"+k+"</ValueReferenc
 async function wfs(type,filters,signal){
  const parts=filters.map(([k,v])=>eq(k,v));
  const filter='<Filter xmlns="http://www.opengis.net/fes/2.0">'+(parts.length>1?"<And>"+parts.join("")+"</And>":parts[0])+"</Filter>";
- const data=await json(url(BAG,{service:"WFS",version:"2.0.0",request:"GetFeature",typeNames:"bag:"+type,outputFormat:"application/json",srsName:"EPSG:28992",count:100,filter}),signal);
+ const params={service:"WFS",version:"2.0.0",request:"GetFeature",typeNames:"bag:"+type,outputFormat:"application/json",srsName:"EPSG:28992",count:100,filter};
+ let data;try{data=await json(url(BAG,params),signal);}catch(e){if(signal.aborted)throw e;data=await json(url(BAG_LEGACY,params),signal);}
  if(!Array.isArray(data.features))throw Error("Geen BAG-resultaten");return data.features.map(f=>f.properties||{});
 }
 function suffix(a){return norm(a.huisletter)+norm(a.huisnummertoevoeging??a.toevoeging);}
@@ -307,7 +309,7 @@ async function show(d,id,signal){
  const rows=await wfs("verblijfsobject",[["postcode",norm(d.postcode)],["huisnummer",Number(d.huisnummer)]],signal);
  if(id!==requestId)return;
  const vbo=d.adresseerbaarobject_id;
- const exact=vbo?rows.filter(a=>String(a.identificatie)===String(vbo)):[];
+ const exact=vbo?rows.filter(a=>String(a.identificatie??a.verblijfsobjectidentificatie)===String(vbo)):[];
  const matched=exact.length?exact:rows.filter(a=>norm(String(a.huisnummer)+suffix(a))===house(d));
  if(matched.length!==1)throw Error("Geen uniek BAG-object");
  const a=matched[0];
