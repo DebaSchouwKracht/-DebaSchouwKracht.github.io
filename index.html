@@ -137,6 +137,151 @@
     }
   }
   </script>
+
+<style id="rustige-opmaak">
+/* Leesbare, rustige homepage. Bestaande huisstijl, inhoud en woningchecker behouden. */
+:root{--navy:#102b43;--gold:#e5ad54;--cream:#f4f6f7;--ink:#172d3b;--green:#146b43}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:18px;line-height:1.6;background:#fff}
+h1,h2,h3{font-family:inherit;line-height:1.22;letter-spacing:-.025em}
+.container{width:min(1080px,calc(100% - 48px))}
+:focus-visible{outline:3px solid #176a9b;outline-offset:4px}
+[hidden]{display:none!important}
+section[id],main[id]{scroll-margin-top:115px}
+.topline{font-size:15px;padding:8px 0}
+.topline a{font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.header{box-shadow:0 1px 0 #dce5eb}
+.nav{min-height:84px;gap:20px;flex-wrap:wrap}
+.brand b{font:750 20px/1.3 system-ui,sans-serif}
+.brand small{font-size:13px;color:#425667}
+.nav nav{display:flex;gap:20px;font-size:16px;flex-wrap:wrap}
+.nav nav a{padding:10px 0}
+.nav nav a:hover{text-decoration:underline}
+.btn,.btn.small,.seo-hero-link,.seo-service-link{min-height:50px;font-size:17px;font-weight:700;box-shadow:none;border-radius:9px;padding:13px 20px}
+.header .btn.small{background:var(--green);color:white;white-space:nowrap}
+.eyebrow{font-size:13px;letter-spacing:.07em;color:#875b1f}
+.light-eyebrow{color:#f2ca88}
+body #wc{background:#f4f6f7;padding:34px 0}
+body #wc .wc-card{border:1px solid #d5e0e6;box-shadow:none;border-radius:15px;padding:clamp(20px,4vw,36px)}
+body #wc h2{font-size:clamp(27px,4vw,39px);line-height:1.18}
+body #wc p{max-width:76ch}
+body #wc label{font-size:16px}
+body #wc input,body #wc select{font-size:18px;min-height:54px}
+body #wc button,body #wc .wc-wa{min-height:54px;font-size:17px}
+body #wc .wc-wa{margin-top:12px}
+body #wc .wc-status:empty,body #wc #wc-photo-status:empty{display:none}
+body #wc .wc-status,body #wc figcaption,body #wc .wc-small,body #wc .wc-advice small{font-size:15px;line-height:1.55}
+body #wc dt{font-size:15px}
+body #wc dd{font-size:20px}
+.hero{background:#102b43}
+.hero-grid{grid-template-columns:1.2fr .8fr;min-height:0;gap:40px;padding-top:38px;padding-bottom:38px}
+.hero-text{padding:0}
+.hero h1{font-size:clamp(32px,4vw,49px);margin:12px 0 16px}
+.hero p{font-size:18px;line-height:1.65}
+.hero-photo{align-self:center;height:auto}
+.hero-photo img{display:block;width:100%;height:auto;max-height:350px;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.hero-actions{gap:12px;margin-top:24px}
+.hero-actions .btn{min-height:54px}
+.hero .seo-hero-link{display:inline-flex;font-size:16px;border:0;text-decoration:underline;padding:8px 0;text-underline-offset:3px;box-shadow:none}
+.trust{font-size:15px;gap:12px 20px;margin-top:18px;color:#fff}
+.rust-title{padding-top:48px}
+.rust-title h2{font-size:32px;margin:0 0 8px}
+.rust-title p{margin:0;color:#465b6b}
+.prices{margin-top:20px;gap:18px}
+.price-card{padding:24px;border:1px solid #d7e1e7;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start}
+.price-card:first-child{border-top:4px solid #b8873e}
+.price-card>span{font-size:13px;color:#875b1f;letter-spacing:.04em}
+.price-card h3{font-size:21px;margin:12px 0}
+.price-card strong{font:750 36px/1.2 system-ui,sans-serif}
+.price-card strong small{font-size:19px}
+.price-card p{font-size:16px;color:#435767;margin:12px 0 20px}
+.price-card a{font-size:16px;color:#102b43;border:1px solid #aebfca;border-radius:8px;padding:11px 15px;min-height:48px;margin-top:auto;text-decoration:none}
+.price-card:first-child a{background:#e5ad54;border-color:#e5ad54}
+.price-note,.seo-more{font-size:16px;color:#435767;margin-top:18px}
+.services{margin-top:48px;padding:48px 0;background:#f4f6f7}
+.section-title{text-align:left;margin:0 0 24px;max-width:760px}
+.section-title p,.about-grid p,.faq p{font-size:18px;color:#435767;line-height:1.65}
+.service-accordion{display:grid;gap:14px}
+.category-panel{box-shadow:none;border:1px solid #cbd9e1;border-radius:12px}
+.category-panel summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:20px 24px;cursor:pointer;background:#fff;font-size:21px;font-weight:750;color:#102b43;min-height:64px}
+.category-panel summary::-webkit-details-marker{display:none}
+.category-panel summary::after{content:"+";font-size:25px;line-height:1;font-weight:500;flex-shrink:0}
+.category-panel[open] summary{background:#102b43;color:white}
+.category-panel[open] summary::after{content:"−"}
+.category-intro{grid-template-columns:170px 1fr;padding:16px 24px;gap:20px}
+.category-intro img{height:115px;border-radius:8px}
+.category-intro h3{font-size:22px}
+.category-intro p{font-size:16px;color:#435767}
+.service-list{grid-template-columns:1fr;padding:0 24px 12px}
+.service-line{padding:18px 0;gap:12px;min-height:68px}
+.service-line strong{font-size:18px}
+.service-line small{font-size:16px;color:#435767}
+.line-right,.line-right b{font-size:16px;color:#102b43}
+.seo-service-link{margin:10px 24px 24px;width:auto;max-width:calc(100% - 48px)}
+.about{padding:56px 0}
+.about-grid{gap:32px}
+.about-grid img{height:auto;aspect-ratio:4/3;object-fit:cover}
+.faq{padding:26px 0 48px;gap:24px;grid-template-columns:1fr 1.5fr}
+.faq details{border:1px solid #d5e0e6;border-radius:9px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-size:18px;line-height:1.5;min-height:36px}
+.contact{padding:46px 0}
+.contact p{font-size:18px}
+.fb{font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.footer{font-size:15px;color:#435767}
+.rust-contactbar{display:none}
+@media(min-width:801px){.floating{background:#146b43;color:white;font-size:16px;font-weight:750;border-radius:10px;padding:13px 18px}}
+@media(max-width:800px){
+ .container{width:calc(100% - 36px)}
+ .header{position:static}
+ .nav{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;min-height:0}
+ .brand{min-width:0;gap:8px}
+ .brand img{width:44px;height:44px}
+ .brand b{font-size:17px}
+ .brand small{font-size:12px;line-height:1.3;display:block}
+ .header .btn.small{font-size:15px;padding:10px 12px;min-height:48px;white-space:normal}
+ .nav nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;gap:4px;border-top:1px solid #e1e7eb;padding-top:6px}
+ .nav nav a{font-size:14px;min-height:44px;display:grid;place-items:center;text-align:center;padding:6px 2px;overflow-wrap:anywhere;line-height:1.25}
+ .topline .container{flex-wrap:wrap;justify-content:center;text-align:center;gap:2px 12px}
+ .topline{font-size:14px}
+ section[id],main[id]{scroll-margin-top:16px}
+ body #wc{padding:20px 0}
+ body #wc form{grid-template-columns:minmax(0,1fr)}
+ body #wc button{grid-column:auto}
+ body #wc .wc-wa{width:100%}
+ .hero-grid{grid-template-columns:1fr;gap:24px;padding-top:30px;padding-bottom:30px}
+ .hero-photo{height:auto}
+ .hero-photo img{max-height:250px;aspect-ratio:16/9}
+ .hero-actions .btn{width:100%}
+ .hero .seo-hero-link{width:auto;text-align:left}
+ .prices{grid-template-columns:1fr}
+ .price-card{padding:20px}
+ .price-card a{width:100%;text-align:center}
+ .rust-title{padding-top:32px}
+ .services{margin-top:32px;padding:32px 0}
+ .category-panel summary{padding:16px;font-size:20px}
+ .category-intro{grid-template-columns:90px 1fr;padding:14px;gap:12px}
+ .category-intro img{height:90px}
+ .category-intro h3{font-size:18px}
+ .category-intro p{font-size:15px}
+ .category-intro .eyebrow{font-size:11px}
+ .service-list{padding:0 14px 10px}
+ .service-line{flex-wrap:wrap}
+ .line-right{white-space:normal}
+ .seo-service-link{margin:10px 14px 18px;width:calc(100% - 28px);max-width:none}
+ .about{padding:36px 0}
+ .about-grid,.faq,.contact-grid{grid-template-columns:1fr;gap:20px}
+ .faq{padding-bottom:32px}
+ .contact-actions{flex-direction:column;align-items:stretch}
+ .fb{text-align:center}
+ .footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .floating{display:none}
+ .rust-contactbar{position:fixed;bottom:0;left:0;right:0;z-index:25;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border-top:1px solid #cbd9e1;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #102b4312}
+ .rust-contactbar a{display:grid;place-items:center;text-align:center;min-height:50px;border-radius:8px;border:1px solid #102b43;color:#102b43;font-size:16px;font-weight:750;padding:8px}
+ .rust-contactbar a:last-child{background:#146b43;border-color:#146b43;color:white}
+}
+@media(max-width:360px){.container{width:calc(100% - 24px)}.brand b{font-size:15px}.brand small{font-size:11px}.brand img{width:38px;height:38px}.header .btn.small{font-size:14px;padding:8px}.nav nav a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -165,7 +310,7 @@
     </a>
 
     <nav aria-label="Hoofdnavigatie">
-      <a href="schoorsteenvegen.html">Schoorsteenvegen</a>
+      <a href="#wc">Woningcheck</a>
       <a href="#diensten">Diensten</a>
       <a href="#prijzen">Tarieven</a>
       <a href="#contact">Contact</a>
@@ -418,6 +563,7 @@ whatsapp();
   </section>
 
   <!-- PRIJZEN -->
+  <div class="container rust-title"><h2>Onze tarieven</h2><p>Een duidelijke prijs, zonder verrassingen.</p></div>
   <section class="prices container" id="prijzen">
 
     <div class="price-card">
@@ -495,35 +641,11 @@ whatsapp();
         </p>
       </div>
 
-      <div class="tabs"
-           role="tablist"
-           aria-label="Dienstencategorieën">
-
-        <button class="tab active"
-                role="tab"
-                aria-selected="true"
-                data-tab="0">
-          🧹 Schoorsteen & kachels
-        </button>
-
-        <button class="tab"
-                role="tab"
-                aria-selected="false"
-                data-tab="1">
-          🏠 Dak & gevel
-        </button>
-
-        <button class="tab"
-                role="tab"
-                aria-selected="false"
-                data-tab="2">
-          ✨ Reiniging & ventilatie
-        </button>
-
-      </div>
+      <p style="margin:0 0 18px;color:#435767">Open de gewenste categorie om alle diensten en prijzen te bekijken.</p>
+<div class="service-accordion">
 
       <!-- SCHOORSTEEN EN KACHELS -->
-      <section class="category-panel" data-category="0">
+      <details class="category-panel" open><summary>Schoorsteen & kachels</summary>
 
         <div class="category-intro">
           <img src="assets/schoorsteenvegen.webp"
@@ -620,12 +742,10 @@ whatsapp();
           Alles over schoorsteenvegen bekijken →
         </a>
 
-      </section>
+      </details>
 
       <!-- DAK EN GEVEL -->
-      <section class="category-panel"
-               data-category="1"
-               hidden>
+      <details class="category-panel"><summary>Dak & gevel</summary>
 
         <div class="category-intro">
           <img src="assets/omslag.webp"
@@ -712,12 +832,10 @@ whatsapp();
           </a>
 
         </div>
-      </section>
+      </details>
 
       <!-- REINIGING EN VENTILATIE -->
-      <section class="category-panel"
-               data-category="2"
-               hidden>
+      <details class="category-panel"><summary>Reiniging & ventilatie</summary>
 
         <div class="category-intro">
           <img src="assets/advies-preventie.webp"
@@ -776,9 +894,10 @@ whatsapp();
           </a>
 
         </div>
-      </section>
+      </details>
 
     </div>
+</div>
   </section>
 
   <!-- OVER ONS -->
@@ -983,7 +1102,8 @@ whatsapp();
    href="https://wa.me/31659012504"
    target="_blank"
    rel="noopener"
-   aria-label="WhatsApp openen">💬</a>
+   aria-label="WhatsApp openen">WhatsApp</a>
+<div class="rust-contactbar" role="navigation" aria-label="Direct contact"><a href="tel:+31659012504">Bel ons</a><a href="https://wa.me/31659012504" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script src="script.js"></script>
 
