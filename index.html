@@ -183,6 +183,176 @@
 
 <main id="top">
 
+<!-- WONINGCHECKER: alle CSS, HTML en JavaScript voor deze functie staan hieronder. -->
+<style>
+#wc {background:#f4f7f9;padding:30px 0;color:#102b43;scroll-margin-top:100px}
+#wc *{box-sizing:border-box}
+#wc .wc-card{background:white;border:1px solid #dfe6ea;border-radius:16px;padding:clamp(18px,4vw,36px);box-shadow:0 10px 32px #102b4310}
+#wc h2{font-size:clamp(26px,4vw,38px);margin:8px 0}
+#wc p{margin:8px 0 16px}
+#wc form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+#wc label{display:block;font-weight:700;font-size:14px}
+#wc input,#wc select{display:block;width:100%;margin-top:5px;border:1px solid #9aabb7;border-radius:8px;padding:12px;background:white;color:#102b43;font:inherit;font-size:16px;min-height:48px}
+#wc button,#wc .wc-wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:0;border-radius:8px;font-weight:800;cursor:pointer;text-align:center}
+#wc button{background:#e5ad54;color:#102b43}
+#wc button:disabled{opacity:.65;cursor:wait}
+#wc .wc-wa{background:#146b43;color:white;margin-top:14px;text-decoration:none}
+#wc :focus-visible{outline:3px solid #176a9b;outline-offset:3px}
+#wc .wc-status{font-size:14px;min-height:22px;margin:12px 0;color:#794510}
+#wc .wc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;align-items:start}
+#wc figure{margin:0;min-width:0}
+#wc .wc-photo{position:relative;aspect-ratio:1/1;background:#e6edf0;border-radius:10px;overflow:hidden}
+#wc .wc-photo img{width:100%;height:100%;object-fit:contain;display:block}
+#wc .wc-marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border:3px solid #ffcc56;border-radius:50%;box-shadow:0 0 0 2px #102b43,0 0 0 4px #ffffffc0;pointer-events:none}
+#wc figcaption,#wc .wc-small{font-size:13px;color:#526775}
+#wc dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+#wc dl div{background:#f4f7f9;padding:12px;border-radius:8px}
+#wc dt{font-size:12px;color:#526775}#wc dd{margin:4px 0 0;font-weight:800;overflow-wrap:anywhere}
+#wc .wc-advice{border-left:4px solid #e5ad54;background:#faf7ef;padding:14px;border-radius:6px}
+#wc .wc-advice p{margin:6px 0}
+#wc [hidden]{display:none!important}
+@media(max-width:650px){#wc form{grid-template-columns:1fr 1fr}#wc button{grid-column:1/-1;width:100%}#wc .wc-grid{grid-template-columns:1fr}#wc .wc-wa{width:100%}#wc{padding:18px 0}}
+</style>
+<section id="wc" aria-labelledby="wc-title">
+<div class="container"><div class="wc-card">
+<span class="eyebrow">GRATIS WONINGCHECK • DEBA SCHOUWKRACHT</span>
+<h2 id="wc-title">Bekijk uw woning van bovenaf</h2>
+<p>Vul uw postcode en huisnummer in. Bekijk uw dak, ontdek het bouwjaar en ontvang een algemene onderhoudstip voor uw rookkanaal.</p>
+<form id="wc-form">
+<label for="wc-pc">Postcode<input id="wc-pc" autocomplete="postal-code" placeholder="1234 AB" maxlength="7" required></label>
+<label for="wc-nr">Huisnummer + toevoeging<input id="wc-nr" placeholder="12 of 12A" maxlength="20" required></label>
+<button id="wc-submit" type="submit">Bekijk mijn woning →</button>
+</form>
+<p class="wc-small">Uw adres wordt opgevraagd bij PDOK. Deze checker slaat uw adres niet op. U kiest zelf of u een WhatsApp-bericht verstuurt.</p>
+<noscript><p>Schakel JavaScript in om de woningchecker te gebruiken. U kunt ook direct een afspraak aanvragen via WhatsApp.</p></noscript>
+<div id="wc-choice" hidden><label for="wc-select">Kies uw exacte adres</label><select id="wc-select"></select></div>
+<div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
+<div id="wc-result" hidden>
+<h3 id="wc-address"></h3>
+<div class="wc-grid">
+<div>
+<figure id="wc-roof" hidden><div class="wc-photo"><img id="wc-air" alt="Luchtfoto van de omgeving van het gekozen adres" referrerpolicy="no-referrer"><span class="wc-marker" aria-hidden="true"></span></div><figcaption>Luchtfoto: PDOK, ca. 40 × 40 meter. De cirkel markeert het adrespunt, niet de schoorsteen. Opname kan verouderd zijn.</figcaption></figure>
+<figure id="wc-street" hidden style="margin-top:12px"><img id="wc-street-img" alt="Street View van de omgeving van het adres" style="width:100%;border-radius:10px" referrerpolicy="strict-origin-when-cross-origin"><figcaption>Google Street View. De voorgevel is niet altijd zichtbaar.</figcaption></figure>
+<p id="wc-photo-status" class="wc-small" role="status"></p>
+</div>
+<div>
+<dl><div><dt>Bouwjaar</dt><dd id="wc-year">Onbekend</dd></div><div><dt>Gebruiksoppervlakte</dt><dd id="wc-area">Onbekend</dd></div><div style="grid-column:1/-1"><dt>Gebruiksdoel</dt><dd id="wc-use">Onbekend</dd></div></dl>
+<div class="wc-advice"><strong>Algemene onderhoudstip</strong><p id="wc-advice"></p><small>Geen inspectie of veiligheidsverklaring. Een bouwjaar zegt niets met zekerheid over het huidige rookkanaal.</small></div>
+<p class="wc-small">Bron: Basisregistratie Adressen en Gebouwen (BAG), via PDOK.</p>
+</div></div></div>
+<a id="wc-wa" class="wc-wa" href="https://wa.me/31659012504?text=Goedendag%2C%20ik%20wil%20graag%20een%20afspraak%20aanvragen." target="_blank" rel="noopener noreferrer">Plan afspraak via WhatsApp ↗</a>
+</div></div></section>
+<script>
+(() => {
+"use strict";
+const GOOGLE_API_KEY = ""; // Optioneel; beperk de sleutel tot uw domein en Street View Static API.
+const LOCATION = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free";
+const BAG = "https://service.pdok.nl/lv/bag/wfs/v2_0";
+const WMS = "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0";
+const el = id => document.getElementById("wc-" + id);
+const norm = v => String(v ?? "").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const url = (base, params) => {const u=new URL(base);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));return u.href;};
+let requestId=0, controller, selected=null, year=null, choices=[];
+function whatsapp(){
+ const address=selected?.weergavenaam || [el("pc").value.trim(),el("nr").value.trim()].filter(Boolean).join(" ");
+ el("wa").href="https://wa.me/31659012504?text="+encodeURIComponent("Goedendag Deba Schouwkracht, ik wil graag een afspraak voor mijn schoorsteen aanvragen.\nAdres: "+(address||"Nog in te vullen")+"\nBouwjaar: "+(year||"Onbekend")+"\nWanneer is dit mogelijk?");
+}
+function reset(){
+ selected=null;year=null;choices=[];el("choice").hidden=true;el("result").hidden=true;el("roof").hidden=true;el("street").hidden=true;
+ el("air").removeAttribute("src");el("street-img").removeAttribute("src");el("photo-status").textContent="";
+ ["year","area","use"].forEach(k=>el(k).textContent="Onbekend");el("advice").textContent=advice(null);whatsapp();
+}
+function cancel(){requestId++;controller?.abort();el("submit").disabled=false;}
+function status(msg){el("status").textContent=msg;}
+function photoStatus(msg){el("photo-status").textContent+=(el("photo-status").textContent?" ":"")+msg;}
+async function json(href,signal){
+ const timeout=new AbortController();const abort=()=>timeout.abort();signal.addEventListener("abort",abort,{once:true});if(signal.aborted)abort();
+ const t=setTimeout(abort,12000);
+ try{const r=await fetch(href,{signal:timeout.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json();}
+ finally{clearTimeout(t);signal.removeEventListener("abort",abort);}
+}
+function point(value){const m=String(value||"").match(/^POINT\s*\(\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*\)$/i);return m?[Number(m[1]),Number(m[2])]:null;}
+function advice(y){
+ if(!y)return "Het bouwjaar is onbekend. Laat het type, de staat en het onderhoud van uw rookkanaal beoordelen door een vakman.";
+ if(y<1930)return "Woningen uit deze periode hebben vaak oudere gemetselde rookkanalen, als er een oorspronkelijk kanaal aanwezig is. Een camera-inspectie kan helpen om scheuren, voegen en de voering te beoordelen.";
+ if(y<1975)return "Woningen uit deze periode hebben vaak gemetselde rookkanalen. Laat bij gebruik de voegen, aansluitingen en eventuele voering controleren.";
+ if(y<2000)return "Woningen uit deze periode hebben vaak een later geplaatste of aangepaste kachel, als er een stookinstallatie aanwezig is. Laat de voering en aansluiting controleren.";
+ return "Woningen uit deze periode hebben vaak een modern rookgasafvoersysteem, bijvoorbeeld RVS, als er een kachel is geplaatst. Laat aansluitingen, doorvoeren en onderhoud beoordelen.";
+}
+function escXml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
+function eq(k,v){return "<PropertyIsEqualTo><ValueReference>"+k+"</ValueReference><Literal>"+escXml(v)+"</Literal></PropertyIsEqualTo>";}
+async function wfs(type,filters,signal){
+ const parts=filters.map(([k,v])=>eq(k,v));
+ const filter='<Filter xmlns="http://www.opengis.net/fes/2.0">'+(parts.length>1?"<And>"+parts.join("")+"</And>":parts[0])+"</Filter>";
+ const data=await json(url(BAG,{service:"WFS",version:"2.0.0",request:"GetFeature",typeNames:"bag:"+type,outputFormat:"application/json",srsName:"EPSG:28992",count:100,filter}),signal);
+ if(!Array.isArray(data.features))throw Error("Geen BAG-resultaten");return data.features.map(f=>f.properties||{});
+}
+function suffix(a){return norm(a.huisletter)+norm(a.huisnummertoevoeging??a.toevoeging);}
+function house(d){return norm(d.huis_nlt??(String(d.huisnummer??"")+(d.huisletter??"")+(d.huisnummertoevoeging??"")));}
+function photos(d,id){
+ const rd=point(d.centroide_rd),ll=point(d.centroide_ll);
+ if(rd){
+ const [x,y]=rd,img=el("air");img.onload=()=>{if(id===requestId)el("roof").hidden=false;};img.onerror=()=>{if(id===requestId){el("roof").hidden=true;photoStatus("Luchtfoto niet beschikbaar.");}};
+ img.src=url(WMS,{SERVICE:"WMS",VERSION:"1.3.0",REQUEST:"GetMap",LAYERS:"Actueel_orthoHR",STYLES:"",CRS:"EPSG:28992",BBOX:[x-20,y-20,x+20,y+20].join(","),WIDTH:640,HEIGHT:640,FORMAT:"image/png"});
+ }else photoStatus("Geen coördinaten voor de luchtfoto gevonden.");
+ if(GOOGLE_API_KEY.trim()){
+ const img=el("street-img");img.onload=()=>{if(id===requestId)el("street").hidden=false;};img.onerror=()=>{if(id===requestId)photoStatus("Street View niet beschikbaar.");};
+ img.src=url("https://maps.googleapis.com/maps/api/streetview",{size:"640x400",location:d.weergavenaam||(ll?[ll[1],ll[0]].join(","):""),source:"outdoor",return_error_code:"true",key:GOOGLE_API_KEY});
+ }
+}
+async function show(d,id,signal){
+ selected=d;year=null;el("address").textContent=d.weergavenaam;el("result").hidden=false;el("roof").hidden=true;el("street").hidden=true;el("photo-status").textContent="";
+ ["year","area","use"].forEach(k=>el(k).textContent="Onbekend");el("advice").textContent=advice(null);whatsapp();photos(d,id);status("Adres gevonden. Woninggegevens worden opgehaald…");
+ try{
+ const rows=await wfs("verblijfsobject",[["postcode",norm(d.postcode)],["huisnummer",Number(d.huisnummer)]],signal);
+ if(id!==requestId)return;
+ const vbo=d.adresseerbaarobject_id;
+ const exact=vbo?rows.filter(a=>String(a.identificatie)===String(vbo)):[];
+ const matched=exact.length?exact:rows.filter(a=>norm(String(a.huisnummer)+suffix(a))===house(d));
+ if(matched.length!==1)throw Error("Geen uniek BAG-object");
+ const a=matched[0];
+ el("area").textContent=a.oppervlakte!=null?a.oppervlakte+" m²":"Onbekend";
+ el("use").textContent=Array.isArray(a.gebruiksdoel)?a.gebruiksdoel.join(", "):(a.gebruiksdoel||"Onbekend");
+ let y=Number(a.bouwjaar);
+ if(!y&&a.pandidentificatie){
+ const p=await wfs("pand",[["identificatie",a.pandidentificatie]],signal);
+ if(p.length===1)y=Number(p[0].bouwjaar);
+ }
+ if(id!==requestId)return;
+ year=Number.isInteger(y)&&y>0&&y<=new Date().getFullYear()?y:null;
+ el("year").textContent=year||"Onbekend";el("advice").textContent=advice(year);whatsapp();
+ status(year?"Woninggegevens gevonden.":"Adres gevonden, maar het bouwjaar is niet beschikbaar.");
+ }catch(e){if(id===requestId)status("Adres gevonden, maar de BAG-woninggegevens zijn niet volledig beschikbaar. U kunt wel een afspraak aanvragen.");}
+}
+el("form").addEventListener("submit",async e=>{
+ e.preventDefault();cancel();reset();
+ const pc=norm(el("pc").value),raw=el("nr").value.trim(),m=raw.match(/^([1-9]\d{0,4})(?:[\s\-]*([A-Za-z0-9][A-Za-z0-9\s\-]*))?$/);
+ if(!/^[1-9]\d{3}[A-Z]{2}$/.test(pc)||!m){status("Vul een geldige Nederlandse postcode en huisnummer in.");return;}
+ const id=requestId;controller=new AbortController();const signal=controller.signal;el("submit").disabled=true;status("We zoeken uw adres op…");
+ try{
+ const data=await json(url(LOCATION,{q:pc+" "+raw,fq:"type:adres",rows:100,fl:"weergavenaam,straatnaam,woonplaatsnaam,postcode,huisnummer,huis_nlt,huisletter,huisnummertoevoeging,adresseerbaarobject_id,centroide_ll,centroide_rd"}),signal);
+ if(id!==requestId)return;
+ const hits=(data.response?.docs||[]).filter(d=>norm(d.postcode)===pc&&Number(d.huisnummer)===Number(m[1])&&(!m[2]||house(d)===norm(raw)));
+ const unique=[...new Map(hits.map(d=>[d.weergavenaam,d])).values()];
+ if(!unique.length){status("Geen exact adres gevonden. Controleer uw postcode, huisnummer en toevoeging of stuur ons een WhatsApp.");return;}
+ if(unique.length===1){await show(unique[0],id,signal);return;}
+ choices=unique;const sel=el("select");sel.replaceChildren(new Option("Selecteer uw adres",""));choices.forEach((d,i)=>sel.add(new Option(d.weergavenaam,String(i))));el("choice").hidden=false;status("Meerdere adressen gevonden. Kies uw exacte adres.");
+ }catch(e){if(id===requestId)status("De adresdienst is tijdelijk niet bereikbaar. Probeer opnieuw of gebruik WhatsApp.");}
+ finally{if(id===requestId)el("submit").disabled=false;}
+});
+el("select").addEventListener("change",async()=>{
+ const d=el("select").value!==""?choices[Number(el("select").value)]:null;
+ cancel();const id=requestId;controller=new AbortController();
+ if(!d){selected=null;year=null;el("result").hidden=true;whatsapp();status("Kies uw exacte adres.");return;}
+ await show(d,id,controller.signal);
+});
+["pc","nr"].forEach(k=>el(k).addEventListener("input",()=>{cancel();reset();status("");}));
+whatsapp();
+})();
+</script>
+<!-- EINDE WONINGCHECKER -->
+
+
   <!-- HERO -->
   <section class="hero">
     <div class="container hero-grid">
