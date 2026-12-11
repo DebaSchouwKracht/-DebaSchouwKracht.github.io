@@ -808,6 +808,7 @@ whatsapp();
       we vooraf.
     </p>
 
+    <p class="seo-more"><a href="#gastenboek">Gastenboek & beoordelingen →</a></p>
     <p class="seo-more">
       <a href="schoorsteenvegen.html">
         Bekijk alle informatie over schoorsteenvegen voor € 74,50 →
@@ -1238,7 +1239,98 @@ whatsapp();
     </div>
   </section>
 
-  <!-- CONTACT -->
+  
+<!-- GASTENBOEK -->
+<section id="gastenboek" aria-labelledby="guest-title" class="guest-section">
+<div class="container">
+<span class="eyebrow">UW ERVARING TELT</span>
+<h2 id="guest-title">Gastenboek & beoordelingen</h2>
+<p class="guest-intro">Heeft Deba Schouwkracht bij u gewerkt? Vertel ons hoe u onze dienstverlening heeft ervaren. Zowel positieve als kritische feedback is welkom.</p>
+<div class="guest-grid">
+<div class="guest-card">
+<h3>Schrijf een beoordeling</h3>
+<form id="guest-form">
+<fieldset><legend>Uw beoordeling</legend><div class="guest-stars">
+<label><input type="radio" name="guest-rating" value="1" required><span>1 ★</span></label><label><input type="radio" name="guest-rating" value="2" required><span>2 ★</span></label><label><input type="radio" name="guest-rating" value="3" required><span>3 ★</span></label><label><input type="radio" name="guest-rating" value="4" required><span>4 ★</span></label><label><input type="radio" name="guest-rating" value="5" required><span>5 ★</span></label>
+</div></fieldset>
+<label for="guest-name">Voornaam of initialen (optioneel)</label>
+<input id="guest-name" maxlength="40" autocomplete="given-name" placeholder="Uw voornaam">
+<label for="guest-text">Uw ervaring</label>
+<textarea id="guest-text" required maxlength="1000" rows="4" placeholder="Hoe heeft u onze dienstverlening ervaren?"></textarea>
+<label class="guest-consent"><input type="checkbox" id="guest-consent" required><span>Ik geef toestemming om mijn beoordeling met mijn gekozen naam op deze website te publiceren na controle.</span></label>
+<p class="guest-note">Uw beoordeling wordt via WhatsApp aan Deba aangeboden. U verstuurt het bericht zelf. Plaats geen adres, telefoonnummer of andere persoonlijke gegevens in uw review.</p>
+<button type="submit" class="guest-primary">Verstuur beoordeling via WhatsApp</button>
+<p id="guest-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="guest-side">
+<div class="guest-card">
+<h3>Ervaringen van klanten</h3>
+<p>Ons gastenboek is geopend. Hier kunnen binnenkort echte beoordelingen van klanten worden geplaatst.</p>
+<p class="guest-note">Wij tonen geen verzonnen beoordelingen of onbevestigde scores. Feedback wordt alleen gepubliceerd met toestemming.</p>
+</div>
+<div class="guest-card">
+<h3>Beoordelen op Google</h3>
+<p>U kunt ook een onafhankelijke beoordeling achterlaten op ons Google-bedrijfsprofiel, zodra dit beschikbaar is.</p>
+<a id="guest-google" class="guest-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Deba%20Schouwkracht%20Nederland" target="_blank" rel="noopener noreferrer">Zoek Deba Schouwkracht op Google Maps ↗</a>
+<p class="guest-note">Een beoordeling in dit gastenboek wordt niet automatisch op Google geplaatst.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.guest-section{background:#f4f6f7;padding:48px 0;scroll-margin-top:110px}
+.guest-section h2{font-size:clamp(27px,4vw,36px);margin:8px 0 12px;color:#102b43}
+.guest-intro{max-width:70ch;margin:0 0 22px;color:#435767}
+.guest-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.guest-side{display:grid;gap:18px}
+.guest-card{background:white;border:1px solid #d5e0e6;border-radius:12px;padding:24px;min-width:0}
+.guest-card h3{margin:0 0 14px;font-size:22px;color:#102b43}
+.guest-card p{color:#435767}
+#guest-form{display:grid;gap:10px}
+#guest-form fieldset{margin:0 0 5px;padding:0;border:0;min-width:0}
+#guest-form legend,#guest-form>label{font-weight:700;font-size:16px}
+.guest-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.guest-stars label{display:grid;position:relative}
+.guest-stars input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.guest-stars span{border:1px solid #b5c5ce;border-radius:7px;min-height:48px;display:grid;place-items:center;font-weight:700;color:#102b43;background:#fff;font-size:16px}
+.guest-stars input:checked+span{background:#e5ad54;border-color:#875b1f}
+.guest-stars input:focus-visible+span{outline:3px solid #176a9b;outline-offset:3px}
+#guest-name,#guest-text{font:inherit;width:100%;border:1px solid #9aabb7;border-radius:8px;padding:12px;color:#102b43;background:white;min-height:50px}
+#guest-text{resize:vertical}
+#guest-form .guest-consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:15px;line-height:1.5;margin:6px 0}
+.guest-consent input{width:20px;height:20px;flex-shrink:0;accent-color:#146b43;margin-top:3px}
+.guest-note{font-size:14px;line-height:1.5;margin:6px 0}
+.guest-primary,.guest-secondary{display:block;width:100%;text-align:center;min-height:50px;border-radius:8px;padding:12px 16px;font:inherit;font-weight:750;cursor:pointer}
+.guest-primary{border:1px solid #146b43;background:#146b43;color:white}
+.guest-secondary{border:1px solid #102b43;background:white;color:#102b43}
+#guest-status:empty{display:none}
+@media(max-width:800px){.guest-section{padding:30px 0;scroll-margin-top:16px}.guest-grid{grid-template-columns:1fr}.guest-card{padding:18px}.guest-stars span{font-size:15px}}
+</style>
+<script>
+(() => {
+const form=document.getElementById("guest-form");
+const GOOGLE_REVIEW_URL=""; // Vul hier de officiële reviewlink uit het Google-bedrijfsprofiel in.
+if(GOOGLE_REVIEW_URL){
+ const a=document.getElementById("guest-google");a.href=GOOGLE_REVIEW_URL;a.textContent="Schrijf een Google-review ↗";
+ a.previousElementSibling.textContent="Deel uw eigen ervaring rechtstreeks op Google.";
+}
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ const rating=form.querySelector('input[name="guest-rating"]:checked');
+ const name=document.getElementById("guest-name").value.trim()||"Anoniem";
+ const review=document.getElementById("guest-text").value.trim();
+ if(!rating||!review||!document.getElementById("guest-consent").checked)return;
+ const text="Goedendag Deba Schouwkracht, hierbij mijn beoordeling voor het gastenboek.\n\nNaam: "+name+"\nBeoordeling: "+rating.value+"/5\nErvaring: "+review+"\n\nIk geef toestemming om deze beoordeling met de gekozen naam te publiceren na controle.";
+ document.getElementById("guest-status").textContent="WhatsApp wordt geopend. Verstuur daar uw bericht om de beoordeling aan te bieden.";
+ window.location.href="https://wa.me/31659012504?text="+encodeURIComponent(text);
+});
+})();
+</script>
+<!-- EINDE GASTENBOEK -->
+
+<!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="container contact-grid">
 
