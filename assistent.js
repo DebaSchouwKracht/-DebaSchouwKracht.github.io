@@ -33,7 +33,7 @@ function seen(){try{return sessionStorage.getItem("debaGreetingSeen")==="1";}cat
 function dismiss(){interacted=true;clearTimeout(timer);$("greeting").hidden=true;remember();}
 function message(text,user=false){const div=document.createElement("div");div.className="dh-message"+(user?" dh-user":"");div.textContent=text;$("log").append(div);return div;}
 function actions(items){const div=document.createElement("div");div.className="dh-actions";items.forEach(a=>{const link=document.createElement("a");link.className=a.primary?"dh-primary":"dh-action";link.textContent=a.label;link.href=a.url;if(a.url.startsWith("https://wa.me/")){link.target="_blank";link.rel="noopener noreferrer";}if(a.url==="#wc"||a.url==="#diensten")link.addEventListener("click",()=>close(false));div.append(link);});$("log").append(div);}
-function scroll(){const sc=$("scroll");sc.scrollTop=sc.scrollHeight;}
+function scroll(){const sc=$("scroll");sc.scrollTop=Math.max(0,$("log").offsetHeight-sc.clientHeight);}
 function whatsapp(text){return {label:"Stuur een WhatsApp",url:wa+encodeURIComponent(text),primary:true};}
 const call={label:"Bel 06 59 01 25 04",url:"tel:+31659012504"};
 const home=document.getElementById("wc")!==null;
