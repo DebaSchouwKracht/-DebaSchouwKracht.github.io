@@ -282,6 +282,30 @@ body #wc dd{font-size:20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 
+
+<style>
+#wc .wc3{margin-top:22px;border:1px solid #cbd9e1;border-radius:12px;background:#fff;overflow:hidden}
+#wc .wc3 summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;color:#102b43;font-size:19px;font-weight:750}
+#wc .wc3 summary::-webkit-details-marker{display:none}
+#wc .wc3 summary::after{content:"+";font-size:28px;font-weight:500;flex-shrink:0}
+#wc .wc3[open] summary{background:#102b43;color:white}
+#wc .wc3[open] summary::after{content:"−"}
+#wc .wc3-body{padding:18px}
+#wc .wc3-stage{background:linear-gradient(155deg,#f4f7f9,#dce8ee);border:1px solid #d5e0e6;border-radius:10px;overflow:hidden}
+#wc .wc3-stage canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:pan-y}
+#wc .wc3-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#wc .wc3-controls button{border:1px solid #aebfca;background:white;color:#102b43;min-height:48px;padding:10px 14px;flex:1}
+#wc .wc3-height{margin-top:12px;background:#f4f6f7;padding:12px 16px;border-radius:8px}
+#wc .wc3-height strong{font-size:22px}
+#wc .wc3-body a{text-decoration:underline;text-underline-offset:3px}
+#wc .wc3-caption{font-size:15px;color:#435767;margin:12px 0 0}
+#wc .wc3-status{font-size:16px}
+#wc .wc3-trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:#435767;margin-top:12px}
+#wc .wc3-trust span{display:inline-flex;gap:6px;align-items:center}
+#wc .wc3-trust span::before{content:"✓";color:#146b43;font-weight:800}
+@media(max-width:650px){#wc .wc3-body{padding:13px}#wc .wc3 summary{font-size:17px;padding:15px}#wc .wc3-controls button{grid-column:auto;width:auto;font-size:15px}#wc .wc3-controls{display:grid;grid-template-columns:1fr 1fr}#wc .wc3-controls button:last-child{grid-column:1/-1}}
+</style>
+
 </head>
 
 <body>
@@ -384,8 +408,30 @@ body #wc dd{font-size:20px}
 <dl><div><dt>Bouwjaar</dt><dd id="wc-year">Onbekend</dd></div><div><dt>Gebruiksoppervlakte</dt><dd id="wc-area">Onbekend</dd></div><div style="grid-column:1/-1"><dt>Gebruiksdoel</dt><dd id="wc-use">Onbekend</dd></div></dl>
 <div class="wc-advice"><strong>Algemene onderhoudstip</strong><p id="wc-advice"></p><small>Geen inspectie of veiligheidsverklaring. Een bouwjaar zegt niets met zekerheid over het huidige rookkanaal.</small></div>
 <p class="wc-small">Bron: Basisregistratie Adressen en Gebouwen (BAG), via PDOK.</p>
-</div></div></div>
+</div></div>
+
+<details id="wc-model" class="wc3">
+<summary>Bekijk uw woning in 3D</summary>
+<div class="wc3-body">
+<p>Bekijk het digitale gebouwmodel en draai het naar verschillende kanten. Het model helpt om de dakvorm en hoogte globaal te beoordelen.</p>
+<p id="wc-model-status" class="wc3-status" role="status" aria-live="polite">Open dit onderdeel om het model op te halen.</p>
+<div id="wc-model-view" hidden>
+<div class="wc3-stage"><canvas id="wc-model-canvas" width="800" height="600" role="img" aria-label="Draaibaar driedimensionaal model van het gebouw"></canvas></div>
+<div class="wc3-controls" aria-label="Bediening 3D model">
+<button id="wc-model-left" type="button">↶ Draai links</button>
+<button id="wc-model-right" type="button">↷ Draai rechts</button>
+<button id="wc-model-reset" type="button">Beginstand</button>
+</div>
+<div id="wc-model-height" class="wc3-height" hidden>Geschatte gebouwhoogte: <strong id="wc-model-height-value"></strong><br><small>Hoogte van het model, vanaf de onderzijde tot het hoogste gemodelleerde punt.</small></div>
+</div>
+<p class="wc3-caption">© <a href="https://docs.3dbag.nl/nl/copyright/" target="_blank" rel="noopener">3DBAG door tudelft3d en 3DGI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Vereenvoudigde weergave van openbare gebouwgeometrie. Schoorstenen, dakdetails en wijzigingen zijn niet altijd zichtbaar. Geen maatvoering voor veilig dakwerk.</p>
+<p class="wc3-caption"><a href="https://3dbag.nl/nl/viewer" target="_blank" rel="noopener">Open landelijke 3D-kaart</a> (zoek uw adres op de kaart).</p>
+</div>
+</details>
+
+</div>
 <a id="wc-wa" class="wc-wa" href="https://wa.me/31659012504?text=Goedendag%2C%20ik%20wil%20graag%20een%20afspraak%20aanvragen." target="_blank" rel="noopener noreferrer">Plan afspraak via WhatsApp ↗</a>
+<div class="wc3-trust"><span>Gratis en vrijblijvend</span><span>Openbare woninggegevens</span><span>Persoonlijk contact</span></div>
 </div></div></section>
 <script>
 (() => {
@@ -399,12 +445,107 @@ const el = id => document.getElementById("wc-" + id);
 const norm = v => String(v ?? "").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const url = (base, params) => {const u=new URL(base);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));return u.href;};
 let requestId=0, controller, selected=null, year=null, choices=[];
+
+let modelData=null,modelKey=null,modelAngle=-0.65,modelGeneration=0,modelLoading=false,modelAttempted=false;
+function pandKey(value){
+ const values=Array.isArray(value)?value:[value];
+ const keys=[...new Set(values.flatMap(v=>String(v??"").match(/\b\d{16}\b/g)||[]))];
+ return keys.length===1?keys[0]:null;
+}
+function resetModel(){
+ modelGeneration++;modelData=null;modelKey=null;modelLoading=false;modelAttempted=false;modelAngle=-0.65;
+ el("model").open=false;el("model-view").hidden=true;el("model-height").hidden=true;
+ el("model-status").textContent="Open dit onderdeel om het model op te halen.";
+}
+function setModelKey(value){
+ const key=pandKey(value);if(!key||key===modelKey)return;
+ modelKey=key;modelAttempted=false;
+ if(el("model").open)loadModel();
+}
+function parseModel(data){
+ const f=data.feature||data;
+ const tr=f.transform||data.metadata?.transform||data.transform;
+ if(!Array.isArray(f.vertices)||!f.CityObjects||!tr?.scale||!tr?.translate)throw Error("Onvolledig model");
+ const vs=f.vertices.map(v=>v.map((q,i)=>Number(q)*Number(tr.scale[i])+Number(tr.translate[i])));
+ const objects=Object.values(f.CityObjects);
+ const geoms=objects.flatMap(o=>o.geometry||[]).filter(g=>["Solid","MultiSolid","CompositeSolid","MultiSurface","CompositeSurface"].includes(g.type));
+ const lods=[...new Set(geoms.map(g=>String(g.lod)))].sort((a,b)=>Number(b)-Number(a));
+ const use=geoms.filter(g=>String(g.lod)===lods[0]);
+ const faces=[];
+ function collect(n){
+  if(!Array.isArray(n)||!n.length)return;
+  if(Array.isArray(n[0])&&typeof n[0][0]==="number"){
+   const rings=n.map(r=>r.map(i=>vs[i]).filter(Boolean)).filter(r=>r.length>=3);
+   if(rings.length&&rings.every(r=>r.every(v=>v.length===3&&v.every(Number.isFinite))))faces.push(rings);
+  }else n.forEach(collect);
+ }
+ use.forEach(g=>collect(g.boundaries));
+ if(!faces.length||faces.length>15000)throw Error("Geen bruikbaar model");
+ const points=faces.flat(2);
+ const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+ for(const p of points)for(let i=0;i<3;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i]);}
+ const center=[(min[0]+max[0])/2,(min[1]+max[1])/2,(min[2]+max[2])/2];
+ const span=Math.max(...max.map((v,i)=>v-min[i]));
+ if(!Number.isFinite(span)||span<=0)throw Error("Ongeldige afmetingen");
+ return{faces:faces.map(rings=>rings.map(r=>r.map(p=>p.map((v,i)=>v-center[i])))),span,height:max[2]-min[2],lod:lods[0]};
+}
+function drawModel(){
+ if(!modelData)return;
+ const canvas=el("model-canvas"),ctx=canvas.getContext("2d");if(!ctx)return;
+ const W=canvas.width,H=canvas.height,ca=Math.cos(modelAngle),sa=Math.sin(modelAngle),tilt=.57,ct=Math.cos(tilt),st=Math.sin(tilt),scale=Math.min(W,H)*.55/modelData.span;
+ function proj(p){const x=p[0]*ca-p[1]*sa,y=p[0]*sa+p[1]*ca;return[W/2+x*scale,H/2-(p[2]*ct-y*st)*scale,y*ct+p[2]*st];}
+ ctx.clearRect(0,0,W,H);
+ const faces=modelData.faces.map(rings=>{
+  const r=rings[0],a=r[0],b=r[1],c=r[2],u=b.map((v,i)=>v-a[i]),v=c.map((q,i)=>q-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...normal)||1;
+  const roof=Math.abs(normal[2]/length)>.32;
+  const light=(normal[0]*.4-normal[1]*.6+normal[2]*.7)/length;
+  const color=roof?[172,101,63]:[195,207,215];
+  const shade=.83+.19*Math.abs(light);
+  const projected=rings.map(r=>r.map(proj));
+  return{projected,depth:projected[0].reduce((s,p)=>s+p[2],0)/projected[0].length,color:"rgb("+color.map(x=>Math.round(x*shade)).join(",")+")"};
+ }).sort((a,b)=>a.depth-b.depth);
+ for(const face of faces){
+  ctx.beginPath();
+  for(const ring of face.projected){ring.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();}
+  ctx.fillStyle=face.color;ctx.fill("evenodd");ctx.strokeStyle="#102b4377";ctx.lineWidth=1.2;ctx.stroke();
+ }
+}
+async function loadModel(){
+ if(!selected||!el("model").open||modelLoading||modelAttempted)return;
+ const gen=modelGeneration,id=requestId;modelLoading=true;
+ const status=el("model-status");status.textContent="We halen het echte gebouwmodel op…";
+ try{
+  if(!modelKey){
+   // Try the official BAG linkage again if the initial lookup has not returned a unique pand.
+   const rows=await wfs("verblijfsobject",[["postcode",norm(selected.postcode)],["huisnummer",Number(selected.huisnummer)]],controller.signal);
+   if(gen!==modelGeneration||id!==requestId)return;
+   const hit=rows.filter(a=>String(a.identificatie??a.verblijfsobjectidentificatie)===String(selected.adresseerbaarobject_id));
+   const candidates=hit.length?hit:rows.filter(a=>norm(String(a.huisnummer)+suffix(a))===house(selected));
+   if(candidates.length===1)modelKey=pandKey(candidates[0].pandidentificatie);
+  }
+  if(!modelKey)throw Error("Geen uniek pand");
+  const data=await json("https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand."+modelKey,controller.signal);
+  if(gen!==modelGeneration||id!==requestId)return;
+  modelData=parseModel(data);modelAngle=-0.65;el("model-view").hidden=false;drawModel();
+  const height=modelData.height;
+  if(height>0&&height<500){el("model-height-value").textContent=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:1,maximumFractionDigits:1}).format(height)+" m";el("model-height").hidden=false;}
+  status.textContent="Gebouwmodel gevonden. Gebruik de knoppen om uw woning te draaien.";
+  modelAttempted=true;
+ }catch(e){if(gen===modelGeneration&&id===requestId){status.textContent="Voor dit adres is op dit moment geen 3D-model beschikbaar. De luchtfoto en afspraakknop blijven gewoon werken.";modelAttempted=true;}}
+ finally{if(gen===modelGeneration&&id===requestId)modelLoading=false;}
+}
+el("model").addEventListener("toggle",()=>{if(el("model").open){if(modelData){drawModel();return;}modelAttempted=false;loadModel();}});
+el("model-left").addEventListener("click",()=>{modelAngle-=Math.PI/6;drawModel();});
+el("model-right").addEventListener("click",()=>{modelAngle+=Math.PI/6;drawModel();});
+el("model-reset").addEventListener("click",()=>{modelAngle=-0.65;drawModel();});
+
 function whatsapp(){
  const address=selected?.weergavenaam || [el("pc").value.trim(),el("nr").value.trim()].filter(Boolean).join(" ");
  el("wa").href="https://wa.me/31659012504?text="+encodeURIComponent("Goedendag Deba Schouwkracht, ik wil graag een afspraak voor mijn schoorsteen aanvragen.\nAdres: "+(address||"Nog in te vullen")+"\nBouwjaar: "+(year||"Onbekend")+"\nWanneer is dit mogelijk?");
 }
 function reset(){
- selected=null;year=null;choices=[];el("choice").hidden=true;el("result").hidden=true;el("roof").hidden=true;el("street").hidden=true;
+ resetModel();selected=null;year=null;choices=[];el("choice").hidden=true;el("result").hidden=true;el("roof").hidden=true;el("street").hidden=true;
  el("air").removeAttribute("src");el("street-img").removeAttribute("src");el("photo-status").textContent="";
  ["year","area","use"].forEach(k=>el(k).textContent="Onbekend");el("advice").textContent=advice(null);whatsapp();
 }
@@ -448,7 +589,7 @@ function photos(d,id){
  }
 }
 async function show(d,id,signal){
- selected=d;year=null;el("address").textContent=d.weergavenaam;el("result").hidden=false;el("roof").hidden=true;el("street").hidden=true;el("photo-status").textContent="";
+ resetModel();selected=d;setModelKey(d.pand_id);year=null;el("address").textContent=d.weergavenaam;el("result").hidden=false;el("roof").hidden=true;el("street").hidden=true;el("photo-status").textContent="";
  ["year","area","use"].forEach(k=>el(k).textContent="Onbekend");el("advice").textContent=advice(null);whatsapp();photos(d,id);status("Adres gevonden. Woninggegevens worden opgehaald…");
  try{
  const rows=await wfs("verblijfsobject",[["postcode",norm(d.postcode)],["huisnummer",Number(d.huisnummer)]],signal);
@@ -458,6 +599,7 @@ async function show(d,id,signal){
  const matched=exact.length?exact:rows.filter(a=>norm(String(a.huisnummer)+suffix(a))===house(d));
  if(matched.length!==1)throw Error("Geen uniek BAG-object");
  const a=matched[0];
+ setModelKey(a.pandidentificatie);
  el("area").textContent=a.oppervlakte!=null?a.oppervlakte+" m²":"Onbekend";
  el("use").textContent=Array.isArray(a.gebruiksdoel)?a.gebruiksdoel.join(", "):(a.gebruiksdoel||"Onbekend");
  let y=Number(a.bouwjaar);
@@ -477,7 +619,7 @@ el("form").addEventListener("submit",async e=>{
  if(!/^[1-9]\d{3}[A-Z]{2}$/.test(pc)||!m){status("Vul een geldige Nederlandse postcode en huisnummer in.");return;}
  const id=requestId;controller=new AbortController();const signal=controller.signal;el("submit").disabled=true;status("We zoeken uw adres op…");
  try{
- const data=await json(url(LOCATION,{q:pc+" "+raw,fq:"type:adres",rows:100,fl:"weergavenaam,straatnaam,woonplaatsnaam,postcode,huisnummer,huis_nlt,huisletter,huisnummertoevoeging,adresseerbaarobject_id,centroide_ll,centroide_rd"}),signal);
+ const data=await json(url(LOCATION,{q:pc+" "+raw,fq:"type:adres",rows:100,fl:"weergavenaam,straatnaam,woonplaatsnaam,postcode,huisnummer,huis_nlt,huisletter,huisnummertoevoeging,adresseerbaarobject_id,pand_id,centroide_ll,centroide_rd"}),signal);
  if(id!==requestId)return;
  const hits=(data.response?.docs||[]).filter(d=>norm(d.postcode)===pc&&Number(d.huisnummer)===Number(m[1])&&(!m[2]||house(d)===norm(raw)));
  const unique=[...new Map(hits.map(d=>[d.weergavenaam,d])).values()];
@@ -490,7 +632,7 @@ el("form").addEventListener("submit",async e=>{
 el("select").addEventListener("change",async()=>{
  const d=el("select").value!==""?choices[Number(el("select").value)]:null;
  cancel();const id=requestId;controller=new AbortController();
- if(!d){selected=null;year=null;el("result").hidden=true;whatsapp();status("Kies uw exacte adres.");return;}
+ if(!d){resetModel();selected=null;year=null;el("result").hidden=true;whatsapp();status("Kies uw exacte adres.");return;}
  await show(d,id,controller.signal);
 });
 ["pc","nr"].forEach(k=>el(k).addEventListener("input",()=>{cancel();reset();status("");}));
