@@ -306,6 +306,47 @@ body #wc dd{font-size:20px}
 @media(max-width:650px){#wc .wc3-body{padding:13px}#wc .wc3 summary{font-size:17px;padding:15px}#wc .wc3-controls button{grid-column:auto;width:auto;font-size:15px}#wc .wc3-controls{display:grid;grid-template-columns:1fr 1fr}#wc .wc3-controls button:last-child{grid-column:1/-1}}
 </style>
 
+
+<style id="wc-compact">
+body #wc .wc-head{margin:0 0 16px}
+body #wc .wc-kicker{display:inline-block;background:#e8f0ed;color:#145c3d;padding:5px 10px;border-radius:6px;font-size:14px;font-weight:750;line-height:1.4}
+body #wc h2{margin:10px 0 7px;letter-spacing:-.03em}
+body #wc .wc-lead{font-size:17px;line-height:1.55;color:#435767;margin:0 0 16px;max-width:65ch}
+body #wc .wc-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+body #wc .wc-feature{display:flex;align-items:center;gap:8px;border:1px solid #d5e0e6;background:#f6f8f9;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.4;font-weight:650;min-width:0}
+body #wc .wc-feature span{color:#146b43;font-weight:850;font-size:17px;flex-shrink:0}
+body #wc .wc-instruction{background:#102b43;color:white;border-radius:8px;padding:10px 14px;font-weight:700;font-size:16px;margin:0}
+body #wc form{gap:12px;grid-template-columns:1fr 1fr auto}
+body #wc .wc-field{display:block;min-width:0;font-size:16px}
+body #wc .wc-field span{display:block;margin-bottom:6px}
+body #wc .wc-field input{margin:0;min-height:54px;border:1px solid #9aabb7;background:#fff;border-radius:9px;padding:12px;min-width:0}
+body #wc #wc-pc{text-transform:uppercase}
+body #wc #wc-submit{border-radius:9px;min-height:54px;padding:12px 20px}
+body #wc .wc-privacy{margin:12px 0 4px;line-height:1.45;font-size:14px}
+@media(max-width:800px){
+ .header .nav{grid-template-columns:minmax(0,1fr);gap:8px;padding:11px 0}
+ .header .nav .brand{grid-column:1/-1}
+ .header .nav nav{grid-column:1/-1;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:4px;padding-top:8px}
+ .header .nav nav a{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12px,3.35vw,15px);border:1px solid #dce5eb;border-radius:7px;min-height:42px}
+ .header .nav nav a:first-child{background:#f0f4f6;color:#102b43}
+ .header .nav>.btn.small{display:none}
+ body #wc{padding:14px 0 20px}
+ body #wc .wc-card{padding:18px;border-radius:12px}
+ body #wc h2{font-size:clamp(27px,7vw,34px)}
+ body #wc .wc-lead{font-size:16px;margin-bottom:12px}
+ body #wc .wc-highlights{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}
+ body #wc .wc-feature{font-size:14px;padding:9px 8px;gap:6px;min-height:52px}
+ body #wc .wc-instruction{font-size:15px;padding:10px 12px}
+ body #wc .wc-head{margin-bottom:12px}
+ body #wc form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body #wc .wc-field{font-size:15px}
+ body #wc .wc-field input{font-size:18px;padding:10px}
+ body #wc #wc-submit{grid-column:1/-1;width:100%;margin-top:2px}
+ body #wc .wc-privacy{font-size:14px}
+}
+@media(max-width:350px){body #wc .wc-card{padding:14px}body #wc form{grid-template-columns:1fr}body #wc .wc-feature{font-size:13px} .header .nav nav a{font-size:11.5px}}
+</style>
+
 </head>
 
 <body>
@@ -384,15 +425,24 @@ body #wc dd{font-size:20px}
 </style>
 <section id="wc" aria-labelledby="wc-title">
 <div class="container"><div class="wc-card">
-<span class="eyebrow">GRATIS WONINGCHECK • DEBA SCHOUWKRACHT</span>
-<h2 id="wc-title">Bekijk uw woning van bovenaf</h2>
-<p>Vul uw postcode en huisnummer in. Bekijk uw dak, ontdek het bouwjaar en ontvang een algemene onderhoudstip voor uw rookkanaal.</p>
+<div class="wc-head">
+<span class="wc-kicker">Gratis woningcheck</span>
+<h2 id="wc-title">Bekijk uw woning</h2>
+<p class="wc-lead">Ontdek uw woning en ontvang een algemene onderhoudstip voor uw schoorsteen.</p>
+<div class="wc-highlights" aria-label="Wat u kunt bekijken">
+<div class="wc-feature"><span aria-hidden="true">✓</span> Luchtfoto van uw dak</div>
+<div class="wc-feature"><span aria-hidden="true">✓</span> Bouwjaar en oppervlakte</div>
+<div class="wc-feature"><span aria-hidden="true">✓</span> 3D-model indien beschikbaar</div>
+<div class="wc-feature"><span aria-hidden="true">✓</span> Afspraak via WhatsApp</div>
+</div>
+<p class="wc-instruction">Vul uw adresgegevens in</p>
+</div>
 <form id="wc-form">
-<label for="wc-pc">Postcode<input id="wc-pc" autocomplete="postal-code" placeholder="1234 AB" maxlength="7" required></label>
-<label for="wc-nr">Huisnummer + toevoeging<input id="wc-nr" placeholder="12 of 12A" maxlength="20" required></label>
+<label class="wc-field" for="wc-pc"><span>Postcode</span><input id="wc-pc" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="1234 AB" maxlength="7" required></label>
+<label class="wc-field" for="wc-nr"><span>Huisnummer</span><input id="wc-nr" autocomplete="off" placeholder="12 of 12A" maxlength="20" required></label>
 <button id="wc-submit" type="submit">Bekijk mijn woning →</button>
 </form>
-<p class="wc-small">Uw adres wordt opgevraagd bij PDOK. Deze checker slaat uw adres niet op. U kiest zelf of u een WhatsApp-bericht verstuurt.</p>
+<p class="wc-small wc-privacy">Gratis en vrijblijvend. Uw adres wordt opgezocht via PDOK en niet door deze checker opgeslagen. U kiest zelf of u een WhatsApp-bericht verstuurt.</p>
 <noscript><p>Schakel JavaScript in om de woningchecker te gebruiken. U kunt ook direct een afspraak aanvragen via WhatsApp.</p></noscript>
 <div id="wc-choice" hidden><label for="wc-select">Kies uw exacte adres</label><select id="wc-select"></select></div>
 <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
@@ -1249,6 +1299,6 @@ whatsapp();
 
 <script src="script.js"></script>
 
-<script src="assistent.js?v=1" defer></script>
+<script src="assistent.js?v=2" defer></script>
 </body>
 </html>
