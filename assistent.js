@@ -26,6 +26,25 @@ const root=document.createElement("aside");root.id="deba-help";root.setAttribute
 root.innerHTML='<div class="dh-greeting" id="dh-greeting" hidden><div class="dh-top"><strong>Welkom bij Deba Schouwkracht!</strong><button class="dh-close" id="dh-dismiss" type="button" aria-label="Welkomstbericht sluiten">×</button></div><p>Goedendag! Kan ik u helpen met een veegbeurt of de gratis woningcheck?</p><button class="dh-primary" id="dh-start" type="button">Ja, help mij verder</button></div><section class="dh-panel" id="dh-panel" aria-label="Gesprek met de digitale assistent" hidden><div class="dh-header"><div><strong>Deba Assistent</strong><small>Automatische digitale hulp · geen medewerker</small></div><button class="dh-close" id="dh-close" type="button" aria-label="Gesprek sluiten">×</button></div><div class="dh-scroll" id="dh-scroll"><div id="dh-log" role="log" aria-live="polite" aria-label="Gesprek"></div><div class="dh-options" id="dh-options" aria-label="Kies een vraag"></div></div><form class="dh-form" id="dh-form"><input id="dh-input" aria-label="Uw vraag" placeholder="Stel uw vraag..." maxlength="350" autocomplete="off" required><button type="submit">Stuur</button></form><p class="dh-note">De assistent gebruikt vaste antwoorden. Uw tekst blijft in deze pagina, totdat u zelf WhatsApp opent. Deel geen gevoelige gegevens.</p></section><button class="dh-launch" id="dh-launch" type="button" aria-controls="dh-panel" aria-expanded="false"><span class="dh-dot" aria-hidden="true">?</span> Hulp nodig?</button>';
 document.body.append(root);
 const $=id=>document.getElementById("dh-"+id);
+const mobileLayout=window.matchMedia("(max-width:800px)");
+const contactBar=document.querySelector(".rust-contactbar");
+const mobileCss=document.createElement("style");
+mobileCss.textContent="@media(max-width:800px){.rust-contactbar.dh-integrated{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rust-contactbar.dh-integrated>a{font-size:clamp(13px,3.8vw,16px);min-width:0;padding:8px 4px}.rust-contactbar.dh-integrated>a[href^='https://wa.me/']{background:#146b43;border-color:#146b43;color:white}.rust-contactbar.dh-integrated .dh-launch{min-height:50px;border:1px solid #102b43;background:#102b43;color:white;border-radius:8px;font:750 clamp(13px,3.8vw,16px)/1.2 system-ui,sans-serif;padding:8px 4px;cursor:pointer;min-width:0}.rust-contactbar.dh-integrated .dh-launch .dh-dot{display:none}#deba-help{bottom:calc(68px + env(safe-area-inset-bottom))}#deba-help .dh-panel{max-height:min(570px,calc(100dvh - 155px - env(safe-area-inset-bottom)))}}";
+document.head.append(mobileCss);
+function placeLauncher(){
+ const launch=$("launch");if(!contactBar)return;
+ if(mobileLayout.matches){
+  contactBar.classList.add("dh-integrated");contactBar.append(launch);
+  launch.lastChild.textContent=" Hulp";
+  launch.setAttribute("aria-label","Hulp nodig? Open digitale assistent");
+ }else{
+  contactBar.classList.remove("dh-integrated");root.append(launch);
+  launch.lastChild.textContent=" Hulp nodig?";
+ }
+}
+placeLauncher();
+if(mobileLayout.addEventListener)mobileLayout.addEventListener("change",placeLauncher);else if(mobileLayout.addListener)mobileLayout.addListener(placeLauncher);
+
 let started=false,interacted=false,timer;
 const questions=[["price","Wat kost schoorsteenvegen?"],["appointment","Ik wil een afspraak maken"],["house","Bekijk mijn woning in 3D"],["method","Hoe gaat schoorsteenvegen?"],["certificate","Krijg ik een veegbewijs?"],["other","Andere diensten"]];
 function remember(){try{sessionStorage.setItem("debaGreetingSeen","1");}catch(e){}}
@@ -61,5 +80,6 @@ $("launch").addEventListener("click",()=>{$("panel").hidden?open():close();});
 $("start").addEventListener("click",open);$("dismiss").addEventListener("click",dismiss);$("close").addEventListener("click",()=>close());
 root.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("panel").hidden)close();else dismiss();}});
 $("form").addEventListener("submit",e=>{e.preventDefault();const q=$("input").value.trim();if(!q)return;$("input").value="";answer(choose(q),q);});
+document.getElementById("wc-form")?.addEventListener("focusin",()=>{if($("panel").hidden)dismiss();});
 if(!seen())timer=setTimeout(()=>{if(!interacted&&!document.hidden&&!root.contains(document.activeElement)&&!document.activeElement?.matches("input,textarea,select")&&window.scrollY<350){$("greeting").hidden=false;remember();}},7000);
 })();
