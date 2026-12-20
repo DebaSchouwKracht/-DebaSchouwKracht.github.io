@@ -1357,12 +1357,107 @@ whatsapp();
 <p>Ons gastenboek is geopend. Hier kunnen binnenkort echte beoordelingen van klanten worden geplaatst.</p>
 <p class="guest-note">Wij tonen geen verzonnen beoordelingen of onbevestigde scores. Feedback wordt alleen gepubliceerd met toestemming.</p>
 </div>
-<div class="guest-card">
-<h3>Beoordelingen op Google</h3>
-<p>Ervaringen van klanten staan op Google. Lees ze daar, of deel uw eigen ervaring.</p>
-<a id="guest-google" class="guest-secondary" href="https://g.page/r/CbF59Guz404-ECE/review" target="_blank" rel="noopener noreferrer">Schrijf een Google-review ↗</a>
-<p class="guest-note">Een beoordeling in dit gastenboek wordt niet automatisch op Google geplaatst.</p>
-</div>
+<!-- DEBA: vervang alleen de bestaande guest-card "Beoordelingen op Google" in index.html.
+Laat guest-google intact: het bestaande gastenboekscript gebruikt dat ID.
+Automatisch (optioneel): plak alleen de src uit EmbedSocial > Embed > iFrame in data-embed-src.
+Zonder widget: voeg beoordelingen met toestemming toe aan deba-reviews.json naast index.html. -->
+<section class="guest-card deba-reviews" aria-labelledby="deba-reviews-title" data-embed-src="https://embedsocial.com/api/pro_hashtag/e442febc52778463e814b593a923b39957506be4">
+  <h3 id="deba-reviews-title">Beoordelingen op Google</h3>
+  <p>Lees wat klanten over Deba Schouwkracht vertellen.</p>
+  <div id="deba-reviews-local" hidden>
+    <p class="guest-note">Selectie van Google-reviews, handmatig geplaatst met toestemming.</p>
+    <ul class="deba-review-grid" id="deba-reviews-list"></ul>
+  </div>
+  <button class="guest-secondary" id="deba-reviews-load" type="button" aria-controls="deba-reviews-widget" aria-expanded="false" hidden>Toon actuele Google-reviews</button>
+  <p class="guest-note" id="deba-reviews-status" role="status"></p>
+  <div id="deba-reviews-widget" hidden></div>
+  <div class="deba-review-links">
+    <a class="guest-secondary" href="https://www.google.com/maps?cid=4489776238284798385" target="_blank" rel="noopener noreferrer">Lees alle reviews op Google Maps ↗</a>
+    <a id="guest-google" class="guest-secondary" href="https://g.page/r/CbF59Guz404-ECE/review" target="_blank" rel="noopener noreferrer">Schrijf een Google-review ↗</a>
+  </div>
+  <p class="guest-note">Een beoordeling in dit gastenboek wordt niet automatisch op Google geplaatst.</p>
+</section>
+<style>
+.deba-reviews{min-width:0;color:#102b43}
+.deba-reviews [hidden],#deba-reviews-status:empty{display:none!important}
+.deba-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;list-style:none;padding:0;margin:12px 0 16px}
+.deba-review-grid li{border:1px solid #dce5ea;border-radius:12px;background:#f8fafb;padding:14px;min-width:0;overflow-wrap:anywhere}
+.deba-review-grid .deba-stars{color:#805100;font-size:1.1rem;letter-spacing:.08em}
+.deba-review-grid .deba-author{display:block;margin:.3rem 0;font-weight:700}
+.deba-review-grid .deba-quote{margin:.5rem 0 0;white-space:pre-line}
+.deba-review-links{display:grid;gap:8px;margin-top:12px}
+.deba-reviews button{width:100%;font:inherit;font-weight:700;cursor:pointer}
+#deba-reviews-widget iframe{display:block;width:100%;height:440px;border:0;border-radius:12px}
+@media(min-width:740px){#deba-reviews-widget iframe{height:370px}}
+</style>
+<script>
+(() => {
+  const box = document.querySelector(".deba-reviews");
+  const button = document.getElementById("deba-reviews-load");
+  const widget = document.getElementById("deba-reviews-widget");
+  const status = document.getElementById("deba-reviews-status");
+  const list = document.getElementById("deba-reviews-list");
+  const local = document.getElementById("deba-reviews-local");
+  function safeLink(raw, kind) {
+    try {
+      const url = new URL(raw);
+      if (url.protocol !== "https:" || url.port || url.username || url.password) return null;
+      if (kind === "embed") {
+        return url.hostname === "embedsocial.com" && /^\/api\/pro_hashtag\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname) ? url.href : null;
+      }
+      return ((url.hostname === "www.google.com" && /^\/maps(?:\/|$)/.test(url.pathname)) ||
+        url.hostname === "maps.app.goo.gl" || url.hostname === "g.page") ? url.href : null;
+    } catch { return null; }
+  }
+  const embed = safeLink(box.dataset.embedSrc, "embed");
+  if (embed) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      button.setAttribute("aria-expanded", "true");
+      const frame = document.createElement("iframe");
+      frame.title = "Actuele Google-reviews van Deba Schouwkracht via EmbedSocial";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = embed;
+      widget.replaceChildren(frame);
+      widget.hidden = false;
+      status.textContent = "Opent via EmbedSocial. Werkt de weergave niet? Gebruik de Google Maps-link hieronder.";
+    }, {once:true});
+  }
+  fetch("./deba-reviews.json", {credentials:"same-origin"})
+    .then(res => { if (!res.ok) throw new Error("Reviews ontbreken"); return res.json(); })
+    .then(reviews => {
+      if (!Array.isArray(reviews)) return;
+      const add = (parent, tag, className, value) => {
+        const node = document.createElement(tag);
+        node.className = className;
+        node.textContent = value;
+        parent.append(node);
+        return node;
+      };
+      for (const review of reviews) {
+        if (!review || review.permission !== true || !Number.isInteger(review.stars) ||
+            review.stars < 1 || review.stars > 5 || typeof review.name !== "string" ||
+            typeof review.text !== "string" || !review.name.trim() || !review.text.trim()) continue;
+        const item = document.createElement("li");
+        const stars = add(item, "span", "deba-stars", "★".repeat(review.stars) + "☆".repeat(5 - review.stars));
+        stars.setAttribute("role", "img");
+        stars.setAttribute("aria-label", review.stars + " van 5 sterren");
+        add(item, "span", "deba-author", review.name.trim());
+        add(item, "p", "deba-quote", review.text.trim());
+        const source = safeLink(review.url);
+        if (source) {
+          const link = add(item, "a", "", "Lees deze review op Google ↗");
+          link.href = source;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        list.append(item);
+      }
+      local.hidden = list.childElementCount === 0;
+    }).catch(() => { /* Google-links blijven zichtbaar, ook zonder reviewbestand. */ });
+})();
+</script>
 </div>
 </div>
 </div>
