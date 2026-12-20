@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b43">
   <title>Privacy | Deba Schouwkracht</title>
-  <meta name="description" content="Privacyverklaring van Deba Schouwkracht: contact via telefoon en WhatsApp, de woningcheck via PDOK, en geen tracking.">
+  <meta name="description" content="Privacyverklaring van Deba Schouwkracht: contact via telefoon en WhatsApp, de woningcheck via PDOK, en optionele bezoekersstatistieken.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://debaschouwkracht.nl/privacy.html">
   <link rel="icon" href="assets/favicon.svg">
@@ -73,7 +73,7 @@
       <span class="eyebrow">PRIVACY</span>
       <h1>Privacyverklaring</h1>
       <p>Deba Schouwkracht is verantwoordelijk voor de persoonsgegevens die via deze website of bij een contactverzoek worden verwerkt. Voor vragen over uw gegevens kunt u mailen naar <a href="mailto:debaschouwkracht@zohomail.eu">debaschouwkracht@zohomail.eu</a> of bellen naar <a href="tel:+31659012504">06 59 01 25 04</a>.</p>
-      <p><small>Bijgewerkt: 11 december 2026</small></p>
+      <p><small>Bijgewerkt: 21 december 2026</small></p>
 
       <h2>Contact via telefoon en WhatsApp</h2>
       <p>Als u belt of een WhatsApp-bericht stuurt, verwerken we de gegevens die u zelf doorgeeft, zoals uw telefoonnummer, naam, adres en de vraag waarmee u komt. We gebruiken die gegevens om te reageren, een afspraak te bespreken en de opdracht uit te voeren.</p>
@@ -84,8 +84,33 @@
       <p>Als een 3D-model beschikbaar is, haalt de check het openbare gebouwmodel op bij 3DBAG. Als een Street View-foto wordt getoond, komt die van Google Street View en wordt het adres of de locatie daarvoor naar Google gestuurd.</p>
       <p>Deze website slaat het adres van de woningcheck niet op. De luchtfoto, Street View en het 3D-model zijn een algemene weergave en geen inspectie.</p>
 
-      <h2>Geen tracking</h2>
-      <p>Deze website gebruikt geen trackingcookies, geen analyse-software en geen advertentiepixels. We volgen niet welke pagina's u bezoekt.</p>
+      <section id="bezoekersstatistieken" aria-labelledby="statistiek-titel">
+        <h2 id="statistiek-titel">Bezoekersstatistieken</h2>
+        <p>Met uw toestemming meten we met Umami Cloud hoe onze website wordt gebruikt: bezochte pagina’s, de verwijzende website, type apparaat en een schatting van uw bezoekduur. Umami verwerkt onder meer uw IP-adres en browserinformatie om bezoeken te onderscheiden. We sturen geen formulierinhoud, zoekparameters of advertentie-ID’s mee. We gebruiken deze meting niet voor advertenties en plaatsen hiervoor geen trackingcookies.</p>
+        <p>Statistieken worden privé bewaard in de EU, tot zes maanden. Lees ook het <a href="https://umami.is/privacy">privacybeleid van Umami</a>. Zonder toestemming meten we uw bezoek niet. U kunt uw keuze hieronder altijd aanpassen; de website blijft gewoon beschikbaar. We bewaren alleen uw keuze in uw browser.</p>
+        <p><button type="button" data-statistiekkeuze="deny">Niet toestaan</button> <button type="button" data-statistiekkeuze="allow">Toestaan</button></p>
+        <p id="statistiek-status" role="status">Statistieken staan standaard uit.</p>
+      </section>
+      <script>
+      (() => {
+        const section = document.getElementById('bezoekersstatistieken');
+        const status = document.getElementById('statistiek-status');
+        const key = 'deba-analytics';
+        function show() {
+          try {
+            const on = localStorage.getItem(key) === 'allow' && navigator.globalPrivacyControl !== true && ![navigator.doNotTrack, window.doNotTrack].includes('1');
+            status.textContent = on ? 'Statistieken staan aan voor deze browser.' : 'Statistieken staan uit voor deze browser.';
+          } catch { status.textContent = 'Statistieken staan uit: uw browser kan de keuze niet opslaan.'; }
+        }
+        show();
+        section.addEventListener('click', event => {
+          const value = event.target.closest('button[data-statistiekkeuze]')?.dataset.statistiekkeuze;
+          if (value !== 'allow' && value !== 'deny') return;
+          try { localStorage.setItem(key, value); show(); }
+          catch { status.textContent = 'Uw browser kan de keuze niet opslaan.'; }
+        });
+      })();
+      </script>
 
       <h2>Aanvragen via sociale media</h2>
       <p>Vraagt u een veegbeurt aan via een formulier op Facebook of Instagram, dan staat de toelichting daarover op <a href="privacy-aanvragen.html">privacy bij aanvragen</a>.</p>
