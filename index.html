@@ -1359,7 +1359,13 @@ whatsapp();
 </div>
 <div class="guest-card">
 <h3>Beoordelingen op Google</h3>
-<p>Ervaringen van klanten staan op Google. Lees ze daar, of deel uw eigen ervaring.</p>
+<p>Lees wat klanten over Deba Schouwkracht vertellen op Google.</p>
+<div id="guest-google-live" data-maps-key="" data-place-id="ChIJWQKmH7maz4QRsXn0a7PjTj4" hidden>
+<button type="button" class="guest-secondary" id="guest-google-load" aria-controls="guest-google-results">Toon Google-reviews</button>
+<p id="guest-google-status" class="guest-note" role="status"></p>
+<div id="guest-google-results" hidden></div>
+</div>
+<a class="guest-secondary" href="https://www.google.com/maps?cid=4489776238284798385" target="_blank" rel="noopener noreferrer">Bekijk beoordelingen op Google Maps ↗</a>
 <a id="guest-google" class="guest-secondary" href="https://g.page/r/CbF59Guz404-ECE/review" target="_blank" rel="noopener noreferrer">Schrijf een Google-review ↗</a>
 <p class="guest-note">Een beoordeling in dit gastenboek wordt niet automatisch op Google geplaatst.</p>
 </div>
@@ -1368,6 +1374,13 @@ whatsapp();
 </div>
 </section>
 <style>
+#guest-google-live[hidden],#guest-google-results[hidden],#guest-google-load[hidden]{display:none}
+#guest-google-live{margin:0 0 12px;min-width:0}
+#guest-google-results gmp-place-details{display:block;width:100%;max-width:100%;height:380px;color-scheme:light}
+#guest-google-load{cursor:pointer;width:100%;font:inherit;font-weight:700}
+#guest-google-load:disabled{cursor:default}
+#guest-google-status:empty{display:none}
+.guest-card a.guest-secondary+a.guest-secondary{margin-top:8px}
 .guest-section{background:#f4f6f7;padding:48px 0;scroll-margin-top:110px}
 .guest-section h2{font-size:clamp(27px,4vw,36px);margin:8px 0 12px;color:#102b43}
 .guest-intro{max-width:70ch;margin:0 0 22px;color:#435767}
@@ -1414,6 +1427,65 @@ form.addEventListener("submit",e=>{
  document.getElementById("guest-status").textContent="WhatsApp wordt geopend. Verstuur daar uw bericht om de beoordeling aan te bieden.";
  window.location.href="https://wa.me/31659012504?text="+encodeURIComponent(text);
 });
+})();
+</script>
+<script>
+(() => {
+  const panel = document.getElementById("guest-google-live");
+  const button = document.getElementById("guest-google-load");
+  const status = document.getElementById("guest-google-status");
+  const results = document.getElementById("guest-google-results");
+  const key = panel.dataset.mapsKey.trim();
+  if (!key) return;
+  panel.hidden = false;
+  const fail = () => {
+    results.hidden = true;
+    results.replaceChildren();
+    status.textContent = "De reviews zijn hier nu niet beschikbaar. U kunt ze via de link hieronder op Google lezen.";
+  };
+  function loadMaps() {
+    if (window.google?.maps?.importLibrary) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const callback = "debaGoogleReviewsReady";
+      const timer = window.setTimeout(() => finish(false), 12000);
+      function finish(ok) {
+        window.clearTimeout(timer);
+        // Keep a no-op in case Google's callback arrives after a timeout.
+        window[callback] = () => {};
+        if (ok) resolve(); else reject(new Error("Google Maps unavailable"));
+      }
+      window[callback] = () => finish(true);
+      const script = document.createElement("script");
+      const url = new URL("https://maps.googleapis.com/maps/api/js");
+      url.search = new URLSearchParams({key, v:"weekly", loading:"async", callback, language:"nl", region:"NL"});
+      script.src = url.href;
+      script.async = true;
+      script.onerror = () => finish(false);
+      document.head.append(script);
+    });
+  }
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "Google-reviews laden…";
+    let widgetTimer;
+    try {
+      await loadMaps();
+      await window.google.maps.importLibrary("places");
+      const details = document.createElement("gmp-place-details");
+      const request = document.createElement("gmp-place-details-place-request");
+      request.setAttribute("place", panel.dataset.placeId);
+      details.append(request, document.createElement("gmp-place-rating"), document.createElement("gmp-place-reviews"), document.createElement("gmp-place-attribution"));
+      widgetTimer = window.setTimeout(fail, 12000);
+      details.addEventListener("gmp-load", () => {
+        window.clearTimeout(widgetTimer);
+        status.textContent = "";
+        button.hidden = true;
+      }, {once:true});
+      details.addEventListener("gmp-error", () => { window.clearTimeout(widgetTimer); fail(); }, {once:true});
+      results.hidden = false;
+      results.replaceChildren(details);
+    } catch { window.clearTimeout(widgetTimer); fail(); }
+  }, {once:true});
 })();
 </script>
 <!-- EINDE GASTENBOEK -->
