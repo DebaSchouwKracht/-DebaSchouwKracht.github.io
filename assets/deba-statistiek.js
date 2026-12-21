@@ -19,10 +19,15 @@
         : localStorage.getItem('deba-analytics') !== 'deny';
     } catch { return false; }
   };
+  const allowsClickMeasurement = () => {
+    if (!allowsMeasurement()) return false;
+    try { return localStorage.getItem('deba-analytics-whatsapp') === 'allow'; }
+    catch { return false; }
+  };
   if (!allowsMeasurement()) return;
   window.debaUmamiBeforeSend = (type, payload) => {
-    // Umami uses "event" for pageviews as well, but a pageview does not name a custom event.
-    if (!allowsMeasurement() || type !== 'event' || !payload || payload.name) return false;
+    if (!allowsMeasurement() || type !== 'event' || !payload) return false;
+    if (payload.name && (payload.name !== 'whatsapp_click' || !allowsClickMeasurement())) return false;
     const clean = {...payload};
     try {
       const current = new URL(clean.url || location.href, location.origin);
@@ -55,4 +60,17 @@
   });
   script.src = source.href;
   document.head.append(script);
+
+  // The link always works normally, including without analytics, JavaScript or consent.
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || event.defaultPrevented || !allowsClickMeasurement()) return;
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || !window.umami?.track) return;
+    let href;
+    try { href = new URL(link.href); } catch { return; }
+    if (href.protocol !== 'https:' || href.hostname !== 'wa.me' || href.port ||
+        href.username || href.password || !['/31659012504', '/31659012504/'].includes(href.pathname)) return;
+    // Do not pass the href, message, postcode, phone number or other event data.
+    try { Promise.resolve(window.umami.track('whatsapp_click')).catch(() => {}); } catch {}
+  }, {passive: true});
 })();
