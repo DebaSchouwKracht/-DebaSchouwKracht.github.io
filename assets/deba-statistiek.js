@@ -65,12 +65,12 @@
   document.addEventListener('click', event => {
     if (!event.isTrusted || event.defaultPrevented || !allowsClickMeasurement()) return;
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || !window.umami?.track) return;
+    if (!link || link.hasAttribute('data-umami-event') || !window.umami?.track) return;
     let href;
     try { href = new URL(link.href); } catch { return; }
     if (href.protocol !== 'https:' || href.hostname !== 'wa.me' || href.port ||
         href.username || href.password || !['/31659012504', '/31659012504/'].includes(href.pathname)) return;
     // Do not pass the href, message, postcode, phone number or other event data.
     try { Promise.resolve(window.umami.track('whatsapp_click')).catch(() => {}); } catch {}
-  }, {passive: true});
+  }, {capture: true, passive: true});
 })();
