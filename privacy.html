@@ -86,7 +86,7 @@
 
       <section id="bezoekersstatistieken" aria-labelledby="statistiek-titel">
         <h2 id="statistiek-titel">Bezoekersstatistieken</h2>
-        <p>Met uw toestemming meten we met Umami Cloud hoe onze website wordt gebruikt: bezochte pagina’s, de verwijzende website, type apparaat en een schatting van uw bezoekduur. Umami verwerkt onder meer uw IP-adres en browserinformatie om bezoeken te onderscheiden. We sturen geen formulierinhoud, zoekparameters of advertentie-ID’s mee. We gebruiken deze meting niet voor advertenties en plaatsen hiervoor geen trackingcookies.</p>
+        <p>Met uw toestemming meten we met Umami Cloud hoe onze website wordt gebruikt: bezochte pagina’s, de verwijzende website, type apparaat, een schatting van uw bezoekduur en of u op een WhatsApp-knop klikt. We meten de klik, niet of u een bericht verstuurt of wat erin staat. Umami verwerkt onder meer uw IP-adres en browserinformatie om bezoeken te onderscheiden. We sturen geen formulierinhoud, zoekparameters of advertentie-ID’s mee. We gebruiken deze meting niet voor advertenties en plaatsen hiervoor geen trackingcookies.</p>
         <p>Statistieken worden privé bewaard in de EU, tot zes maanden. Lees ook het <a href="https://umami.is/privacy">privacybeleid van Umami</a>. Zonder toestemming meten we uw bezoek niet. U kunt uw keuze hieronder altijd aanpassen; de website blijft gewoon beschikbaar. We bewaren alleen uw keuze in uw browser.</p>
         <p><button type="button" data-statistiekkeuze="deny">Niet toestaan</button> <button type="button" data-statistiekkeuze="allow">Toestaan</button></p>
         <p id="statistiek-status" role="status">Statistieken staan standaard uit.</p>
@@ -96,17 +96,23 @@
         const section = document.getElementById('bezoekersstatistieken');
         const status = document.getElementById('statistiek-status');
         const key = 'deba-analytics';
+        const clickKey = 'deba-analytics-whatsapp';
         function show() {
           try {
             const on = localStorage.getItem(key) === 'allow' && navigator.globalPrivacyControl !== true && ![navigator.doNotTrack, window.doNotTrack].includes('1');
-            status.textContent = on ? 'Statistieken staan aan voor deze browser.' : 'Statistieken staan uit voor deze browser.';
+            const clicks = on && localStorage.getItem(clickKey) === 'allow';
+            status.textContent = clicks ? 'Statistieken en WhatsApp-knopklikken staan aan.' : on ? 'Bezoekersstatistieken staan aan. Klik op Toestaan om ook WhatsApp-knopklikken toe te staan.' : 'Statistieken staan uit voor deze browser.';
           } catch { status.textContent = 'Statistieken staan uit: uw browser kan de keuze niet opslaan.'; }
         }
         show();
         section.addEventListener('click', event => {
           const value = event.target.closest('button[data-statistiekkeuze]')?.dataset.statistiekkeuze;
           if (value !== 'allow' && value !== 'deny') return;
-          try { localStorage.setItem(key, value); show(); }
+          try {
+            localStorage.setItem(key, value);
+            localStorage.setItem(clickKey, value);
+            show();
+          }
           catch { status.textContent = 'Uw browser kan de keuze niet opslaan.'; }
         });
       })();
