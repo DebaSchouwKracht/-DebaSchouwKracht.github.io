@@ -60,7 +60,7 @@ function answer(key,q){
  if(q)message(q,true);
  let txt="",links=[];
  switch(key){
- case "price":txt="Schoorsteenvegen kost € 75 per rookkanaal, inclusief voorrijkosten en veegbewijs. Voor adressen verder weg geldt € 110 per rookkanaal. Bij meerwerk bespreken wij de kosten vooraf.";links=[whatsapp("Goedendag Deba Schouwkracht, ik wil graag een schoorsteenveegbeurt aanvragen. Mijn postcode is: "),call];break;
+ case "price":txt="Voor één standaard rookkanaal: €75 als uw adres op een bestaande route past, of €110 als we speciaal voor u rijden. Beide tarieven zijn inclusief voorrijkosten en veegbewijs. U krijgt de totaalprijs vooraf.";links=[whatsapp("Goedendag Deba Schouwkracht, ik wil graag een schoorsteenveegbeurt aanvragen. Mijn postcode is: "),call];break;
  case "appointment":txt="Natuurlijk! Stuur ons uw postcode, huisnummer en gewenste dienst. Een medewerker bespreekt vervolgens een geschikt moment met u. Dit is nog geen bevestigde afspraak.";links=[whatsapp("Goedendag Deba Schouwkracht, ik wil graag een afspraak maken.\nPostcode en huisnummer: \nGewenste dienst: "),call];break;
  case "house":txt="Met de gratis woningchecker kunt u uw dak, bouwjaar en indien beschikbaar een 3D-model van uw gebouw bekijken. Dit is geen veiligheidsinspectie.";links=[{label:"Open gratis woningchecker",url:home?"#wc":"/#wc",primary:true}];break;
  case "method":txt="Wij reinigen het rookkanaal en bespreken eventuele bijzonderheden. Waar mogelijk gebeurt dit van binnenuit, met speciale apparatuur. Indien nodig bekijken wij of werkzaamheden via het dak mogelijk zijn.";links=[{label:"Meer over schoorsteenvegen",url:"/schoorsteenvegen.html"},whatsapp("Goedendag, ik heb een vraag over de werkwijze bij schoorsteenvegen.")];break;
