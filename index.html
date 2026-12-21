@@ -584,7 +584,7 @@ body #wc .wc-privacy{margin:12px 0 4px;line-height:1.45;font-size:14px}
 <div class="wc-feature"><span aria-hidden="true">✓</span> Luchtfoto van uw dak</div>
 <div class="wc-feature"><span aria-hidden="true">✓</span> Bouwjaar en oppervlakte</div>
 <div class="wc-feature"><span aria-hidden="true">✓</span> 3D-model indien beschikbaar</div>
-<div class="wc-feature"><span aria-hidden="true">✓</span> Afspraak via WhatsApp</div>
+<div class="wc-feature"><span aria-hidden="true">✓</span> Prijs en route via WhatsApp</div>
 </div>
 <p class="wc-instruction">Vul uw adresgegevens in</p>
 </div>
@@ -594,9 +594,10 @@ body #wc .wc-privacy{margin:12px 0 4px;line-height:1.45;font-size:14px}
 <button id="wc-submit" type="submit">Bekijk mijn woning →</button>
 </form>
 <p class="wc-small wc-privacy">Gratis en vrijblijvend. Uw adres wordt opgezocht via PDOK en niet door deze checker opgeslagen. U kiest zelf of u een WhatsApp-bericht verstuurt. <a href="privacy.html" style="text-decoration:underline">Privacyverklaring</a></p>
-<noscript><p>Schakel JavaScript in om de woningchecker te gebruiken. U kunt ook direct een afspraak aanvragen via WhatsApp.</p></noscript>
+<noscript><p>Voor de woningcheck is JavaScript nodig. De WhatsApp-link hierboven werkt ook zonder JavaScript.</p></noscript>
 <div id="wc-choice" hidden><label for="wc-select">Kies uw exacte adres</label><select id="wc-select"></select></div>
 <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
+<p class="wc-small">Lukt de adrescheck niet? <a href="https://wa.me/31659012504?text=Goedendag%20Deba%20Schouwkracht%2C%20via%20uw%20Woningcheck%20wil%20ik%20graag%20een%20prijs%20en%20mogelijke%20route%20aanvragen%20voor%20schoorsteenvegen.%0APostcode%20en%20huisnummer%3A%20%0AType%20kachel%20of%20haard%3A%20%0AAantal%20rookkanalen%3A%20" target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp_click" style="text-decoration:underline">Vraag rechtstreeks uw prijs en route aan via WhatsApp</a>.</p>
 <div id="wc-result" hidden>
 <h3 id="wc-address"></h3>
 <div class="wc-grid">
@@ -631,7 +632,8 @@ body #wc .wc-privacy{margin:12px 0 4px;line-height:1.45;font-size:14px}
 </details>
 
 </div>
-<a id="wc-wa" class="wc-wa" href="https://wa.me/31659012504?text=Goedendag%2C%20ik%20wil%20graag%20een%20afspraak%20aanvragen." target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp_click">Plan afspraak via WhatsApp ↗</a>
+<p class="wc-small">Vul in WhatsApp alleen uw type kachel of haard en het aantal rookkanalen aan. U krijgt eerst een totaalprijs en een voorstel voor een datum.</p>
+<a id="wc-wa" class="wc-wa" href="https://wa.me/31659012504?text=Goedendag%20Deba%20Schouwkracht%2C%20via%20uw%20Woningcheck%20wil%20ik%20graag%20een%20prijs%20en%20mogelijke%20route%20aanvragen%20voor%20schoorsteenvegen.%0APostcode%20en%20huisnummer%3A%20%0AType%20kachel%20of%20haard%3A%20%0AAantal%20rookkanalen%3A%20" target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp_click">Vraag prijs en route aan via WhatsApp ↗</a>
 <div class="wc3-trust"><span>Gratis en vrijblijvend</span><span>Openbare woninggegevens</span><span>Persoonlijk contact</span></div>
 </div></div></section>
 <script>
@@ -743,7 +745,7 @@ el("model-reset").addEventListener("click",()=>{modelAngle=-0.65;drawModel();});
 
 function whatsapp(){
  const address=selected?.weergavenaam || [el("pc").value.trim(),el("nr").value.trim()].filter(Boolean).join(" ");
- el("wa").href="https://wa.me/31659012504?text="+encodeURIComponent("Goedendag Deba Schouwkracht, ik wil graag een afspraak voor mijn schoorsteen aanvragen.\nAdres: "+(address||"Nog in te vullen")+"\nBouwjaar: "+(year||"Onbekend")+"\nWanneer is dit mogelijk?");
+ el("wa").href="https://wa.me/31659012504?text="+encodeURIComponent("Goedendag Deba Schouwkracht, via uw Woningcheck wil ik graag een prijs en mogelijke route aanvragen voor schoorsteenvegen."+"\nPostcode en huisnummer: "+address+"\nType kachel of haard: \nAantal rookkanalen: ");
 }
 function reset(){
  resetModel();selected=null;year=null;choices=[];el("choice").hidden=true;el("result").hidden=true;el("roof").hidden=true;el("street").hidden=true;
