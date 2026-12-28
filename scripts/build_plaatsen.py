@@ -133,7 +133,7 @@ FOOTER = """  <footer>
     <div class="container">
       <span>© <span id="year">2026</span> Deba Schouwkracht</span>
       <span class="footer-links">
-        <a href="mailto:debaschouwkracht@zohomail.eu">debaschouwkracht@zohomail.eu</a>
+        <a href="mailto:info@debaschouwkracht.nl">info@debaschouwkracht.nl</a>
         <a href="werkgebied.html">Werkgebied</a>
         <a href="privacy.html">Privacy</a>
       </span>
@@ -170,7 +170,7 @@ def render_city(city, by_slug):
             "name": "Deba Schouwkracht",
             "url": f"{SITE}/",
             "telephone": "+31659012504",
-            "email": "debaschouwkracht@zohomail.eu",
+            "email": "info@debaschouwkracht.nl",
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Eindhoven",
